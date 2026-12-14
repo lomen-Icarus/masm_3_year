@@ -1,0 +1,79 @@
+Microsoft (R) Macro Assembler Version 14.44.35229.0	    10/07/26 11:33:37
+lab3.asm						     Page 1 - 1
+
+
+				.586
+				.model flat, stdcall
+				.stack 4096
+
+				ExitProcess PROTO, dwExitCode:DWORD
+
+ 00000000			.data
+ 00000000 0000000A		valN DD 10
+ 00000004 00000000		Sum  DD ?
+
+ 00000000			.code
+ 00000000			main:
+ 00000000  BE 00000000		  mov esi, 0
+ 00000005  B9 00000001		  mov ecx, 1
+ 0000000A  BF FFFFFFFF		  mov edi, -1
+
+ 0000000F			cycle:
+ 0000000F  8B C1		  mov eax, ecx
+ 00000011  99			  cdq
+ 00000012  BB 00000002		  mov ebx, 2
+ 00000017  F7 FB		  idiv ebx
+ 00000019  83 C2 01		  add edx, 1
+ 0000001C  0F AF D7		  imul edx, edi
+ 0000001F  03 F2		  add esi, edx
+ 00000021  F7 DF		  neg edi
+ 00000023  41			  inc ecx
+ 00000024  3B 0D 00000000 R	  cmp ecx, valN
+ 0000002A  7E E3		  jle cycle
+
+ 0000002C  89 35 00000004 R	  mov Sum, esi
+				  INVOKE ExitProcess, Sum
+				END main
+Microsoft (R) Macro Assembler Version 14.44.35229.0	    10/07/26 11:33:37
+lab3.asm						     Symbols 2 - 1
+
+
+
+
+Segments and Groups:
+
+                N a m e                 Size     Length   Align   Combine Class
+
+FLAT . . . . . . . . . . . . . .	GROUP
+STACK  . . . . . . . . . . . . .	32 Bit	 00001000 Para	  Stack	  'STACK'	 
+_DATA  . . . . . . . . . . . . .	32 Bit	 00000008 Para	  Public  'DATA'	
+_TEXT  . . . . . . . . . . . . .	32 Bit	 0000003D Para	  Public  'CODE'	
+
+
+Procedures, parameters, and locals:
+
+                N a m e                 Type     Value    Attr
+
+ExitProcess  . . . . . . . . . .	P Near	 00000000 FLAT	Length= 00000000 External STDCALL
+
+
+Symbols:
+
+                N a m e                 Type     Value    Attr
+
+@CodeSize  . . . . . . . . . . .	Number	 00000000h   
+@DataSize  . . . . . . . . . . .	Number	 00000000h   
+@Interface . . . . . . . . . . .	Number	 00000003h   
+@Model . . . . . . . . . . . . .	Number	 00000007h   
+@code  . . . . . . . . . . . . .	Text   	 _TEXT
+@data  . . . . . . . . . . . . .	Text   	 FLAT
+@fardata?  . . . . . . . . . . .	Text   	 FLAT
+@fardata . . . . . . . . . . . .	Text   	 FLAT
+@stack . . . . . . . . . . . . .	Text   	 FLAT
+Sum  . . . . . . . . . . . . . .	DWord	 00000004 _DATA	
+cycle  . . . . . . . . . . . . .	L Near	 0000000F _TEXT	
+main . . . . . . . . . . . . . .	L Near	 00000000 _TEXT	Public STDCALL
+valN . . . . . . . . . . . . . .	DWord	 00000000 _DATA	
+
+	   0 Warnings
+	   0 Errors

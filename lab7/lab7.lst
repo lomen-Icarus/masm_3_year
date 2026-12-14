@@ -1,0 +1,130 @@
+Microsoft (R) Macro Assembler Version 14.43.34808.0	    11/24/26 16:02:41
+lab7.asm						     Page 1 - 1
+
+
+				.586
+				.model flat, stdcall
+				.stack 4096
+
+				ExitProcess PROTO, dwExitCode:DWORD
+
+ 00000000			.data
+ 00000000 4000000000000000	valX     REAL8 2.0
+ 00000008 3FE0000000000000	valM     REAL8 0.5
+ 00000010 BFF0000000000000	minusOne REAL8 -1.0
+ 00000018 4008000000000000	three    REAL8 3.0
+ 00000020 4014000000000000	five     REAL8 5.0
+ 00000028 0000000000000000	fx       REAL8 ?
+ 00000030 0000000000000000	res      REAL8 0.0
+
+ 00000000			.code
+ 00000000			calc_j PROC
+ 00000000  DD 05 00000000 R	  fld valX
+ 00000006  DC 0D 00000000 R	  fmul valX
+ 0000000C  DD 1D 00000028 R	  fstp fx
+
+ 00000012  DD 05 00000000 R	  fld valX
+ 00000018  DC 1D 00000008 R	  fcomp valM
+ 0000001E  9B DF E0		  fstsw ax
+ 00000021  9E			  sahf
+ 00000022  74 72		  je  branch3
+ 00000024  0F 82 00000082	  jb  finish
+
+ 0000002A  DD 05 00000008 R	  fld valM
+ 00000030  DC 1D 00000010 R	  fcomp minusOne
+ 00000036  9B DF E0		  fstsw ax
+ 00000039  9E			  sahf
+ 0000003A  77 02		  ja  branch1
+ 0000003C  EB 2C		  jmp branch2
+
+ 0000003E			branch1:
+ 0000003E  DD 05 00000028 R	  fld fx
+ 00000044  D9 E1		  fabs
+ 00000046  DC 0D 00000008 R	  fmul valM
+ 0000004C  DC 0D 00000018 R	  fmul three
+ 00000052  DD 05 00000028 R	  fld fx
+ 00000058  DC 0D 00000020 R	  fmul five
+ 0000005E  DE C1		  faddp st(1), st
+ 00000060  D9 FE		  fsin
+ 00000062  DD 1D 00000030 R	  fstp res
+ 00000068  EB 42		  jmp finish
+
+ 0000006A			branch2:
+ 0000006A  DD 05 00000028 R	  fld fx
+ 00000070  D9 E1		  fabs
+ 00000072  DC 0D 00000008 R	  fmul valM
+ 00000078  DC 0D 00000020 R	  fmul five
+ 0000007E  DD 05 00000028 R	  fld fx
+ 00000084  DC 0D 00000018 R	  fmul three
+ 0000008A  DE C1		  faddp st(1), st
+ 0000008C  D9 FF		  fcos
+ 0000008E  DD 1D 00000030 R	  fstp res
+ 00000094  EB 16		  jmp finish
+
+ 00000096			branch3:
+ 00000096  DD 05 00000028 R	  fld fx
+ 0000009C  DC 05 00000008 R	  fadd valM
+ 000000A2  D9 C0		  fld st(0)
+ 000000A4  DE C9		  fmulp st(1), st
+ 000000A6  DD 1D 00000030 R	  fstp res
+
+ 000000AC			finish:
+ 000000AC  C3			  ret
+ 000000AD			calc_j ENDP
+
+ 000000AD			main:
+ 000000AD  E8 FFFFFF4E		  call calc_j
+				  INVOKE ExitProcess, 0
+				END main
+Microsoft (R) Macro Assembler Version 14.43.34808.0	    11/24/26 16:02:41
+lab7.asm						     Symbols 2 - 1
+
+
+
+
+Segments and Groups:
+
+                N a m e                 Size     Length   Align   Combine Class
+
+FLAT . . . . . . . . . . . . . .	GROUP
+STACK  . . . . . . . . . . . . .	32 Bit	 00001000 Para	  Stack	  'STACK'	 
+_DATA  . . . . . . . . . . . . .	32 Bit	 00000038 Para	  Public  'DATA'	
+_TEXT  . . . . . . . . . . . . .	32 Bit	 000000B9 Para	  Public  'CODE'	
+
+
+Procedures, parameters, and locals:
+
+                N a m e                 Type     Value    Attr
+
+ExitProcess  . . . . . . . . . .	P Near	 00000000 FLAT	Length= 00000000 External STDCALL
+calc_j . . . . . . . . . . . . .	P Near	 00000000 _TEXT	Length= 000000AD Public STDCALL
+  branch1  . . . . . . . . . . .	L Near	 0000003E _TEXT	
+  branch2  . . . . . . . . . . .	L Near	 0000006A _TEXT	
+  branch3  . . . . . . . . . . .	L Near	 00000096 _TEXT	
+  finish . . . . . . . . . . . .	L Near	 000000AC _TEXT	
+
+
+Symbols:
+
+                N a m e                 Type     Value    Attr
+
+@CodeSize  . . . . . . . . . . .	Number	 00000000h   
+@DataSize  . . . . . . . . . . .	Number	 00000000h   
+@Interface . . . . . . . . . . .	Number	 00000003h   
+@Model . . . . . . . . . . . . .	Number	 00000007h   
+@code  . . . . . . . . . . . . .	Text   	 _TEXT
+@data  . . . . . . . . . . . . .	Text   	 FLAT
+@fardata?  . . . . . . . . . . .	Text   	 FLAT
+@fardata . . . . . . . . . . . .	Text   	 FLAT
+@stack . . . . . . . . . . . . .	Text   	 FLAT
+five . . . . . . . . . . . . . .	QWord	 00000020 _DATA	
+fx . . . . . . . . . . . . . . .	QWord	 00000028 _DATA	
+main . . . . . . . . . . . . . .	L Near	 000000AD _TEXT	Public STDCALL
+minusOne . . . . . . . . . . . .	QWord	 00000010 _DATA	
+res  . . . . . . . . . . . . . .	QWord	 00000030 _DATA	
+three  . . . . . . . . . . . . .	QWord	 00000018 _DATA	
+valM . . . . . . . . . . . . . .	QWord	 00000008 _DATA	
+valX . . . . . . . . . . . . . .	QWord	 00000000 _DATA	
+
+	   0 Warnings
+	   0 Errors

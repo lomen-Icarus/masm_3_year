@@ -1,0 +1,115 @@
+Microsoft (R) Macro Assembler Version 14.43.34808.0	    11/24/26 16:02:41
+lab6.asm						     Page 1 - 1
+
+
+				.586
+				.model flat, stdcall
+				.stack 4096
+
+				ExitProcess PROTO, dwExitCode:DWORD
+
+				SWAP_EVEN MACRO w1, w2, len, cnt
+				  LOCAL cycle, finish
+				  cld
+				  lea esi, w1
+				  lea edi, w2
+				  inc esi
+				  inc edi
+				  mov ecx, len
+				  shr ecx, 1
+				  jecxz finish
+				cycle:
+				  lodsb
+				  mov ah, [edi]
+				  stosb
+				  mov [esi-1], ah
+				  inc esi
+				  inc edi
+				  inc cnt
+				  loop cycle
+				finish:
+				ENDM
+
+ 00000000			.data
+ 00000000 73 6C 6F 6E		word1   DB 'slon'
+ 00000004 73 6E 65 67		word2   DB 'sneg'
+ 00000008 00000004		wordLen DD 4
+ 0000000C 00000000		num     DD 0
+
+ 00000000			.code
+ 00000000			main:
+				  SWAP_EVEN word1, word2, wordLen, num
+ 00000000  FC		     1	  cld
+ 00000001  8D 35 00000000 R  1	  lea esi, word1
+ 00000007  8D 3D 00000004 R  1	  lea edi, word2
+ 0000000D  46		     1	  inc esi
+ 0000000E  47		     1	  inc edi
+ 0000000F  8B 0D 00000008 R  1	  mov ecx, wordLen
+ 00000015  D1 E9	     1	  shr ecx, 1
+ 00000017  E3 11	     1	  jecxz ??0001
+ 00000019		     1	??0000:
+ 00000019  AC		     1	  lodsb
+ 0000001A  8A 27	     1	  mov ah, [edi]
+ 0000001C  AA		     1	  stosb
+ 0000001D  88 66 FF	     1	  mov [esi-1], ah
+ 00000020  46		     1	  inc esi
+ 00000021  47		     1	  inc edi
+ 00000022  FF 05 0000000C R  1	  inc num
+ 00000028  E2 EF	     1	  loop ??0000
+ 0000002A		     1	??0001:
+				  INVOKE ExitProcess, num
+				END main
+Microsoft (R) Macro Assembler Version 14.43.34808.0	    11/24/26 16:02:41
+lab6.asm						     Symbols 2 - 1
+
+
+
+
+Macros:
+
+                N a m e                 Type
+
+SWAP_EVEN  . . . . . . . . . . .	Proc
+
+
+
+Segments and Groups:
+
+                N a m e                 Size     Length   Align   Combine Class
+
+FLAT . . . . . . . . . . . . . .	GROUP
+STACK  . . . . . . . . . . . . .	32 Bit	 00001000 Para	  Stack	  'STACK'	 
+_DATA  . . . . . . . . . . . . .	32 Bit	 00000010 Para	  Public  'DATA'	
+_TEXT  . . . . . . . . . . . . .	32 Bit	 00000035 Para	  Public  'CODE'	
+
+
+Procedures, parameters, and locals:
+
+                N a m e                 Type     Value    Attr
+
+ExitProcess  . . . . . . . . . .	P Near	 00000000 FLAT	Length= 00000000 External STDCALL
+
+
+Symbols:
+
+                N a m e                 Type     Value    Attr
+
+??0000 . . . . . . . . . . . . .	L Near	 00000019 _TEXT	
+??0001 . . . . . . . . . . . . .	L Near	 0000002A _TEXT	
+@CodeSize  . . . . . . . . . . .	Number	 00000000h   
+@DataSize  . . . . . . . . . . .	Number	 00000000h   
+@Interface . . . . . . . . . . .	Number	 00000003h   
+@Model . . . . . . . . . . . . .	Number	 00000007h   
+@code  . . . . . . . . . . . . .	Text   	 _TEXT
+@data  . . . . . . . . . . . . .	Text   	 FLAT
+@fardata?  . . . . . . . . . . .	Text   	 FLAT
+@fardata . . . . . . . . . . . .	Text   	 FLAT
+@stack . . . . . . . . . . . . .	Text   	 FLAT
+main . . . . . . . . . . . . . .	L Near	 00000000 _TEXT	Public STDCALL
+num  . . . . . . . . . . . . . .	DWord	 0000000C _DATA	
+word1  . . . . . . . . . . . . .	Byte	 00000000 _DATA	
+word2  . . . . . . . . . . . . .	Byte	 00000004 _DATA	
+wordLen  . . . . . . . . . . . .	DWord	 00000008 _DATA	
+
+	   0 Warnings
+	   0 Errors
