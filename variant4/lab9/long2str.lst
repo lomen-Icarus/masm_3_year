@@ -1,0 +1,99 @@
+Microsoft (R) Macro Assembler Version 14.43.34808.0	    12/08/26 15:24:51
+long2str.asm						     Page 1 - 1
+
+
+				.586
+				.model flat, stdcall
+
+ 00000000			.data
+ 00000000  0000000C [		buf DB 12 DUP(0)
+	    00
+	   ]
+
+ 00000000			.code
+ 00000000			DllMain PROC hInst:DWORD, reason:DWORD, reserved:DWORD
+ 00000003  B8 00000001		  mov eax, 1
+				  ret
+ 0000000C			DllMain ENDP
+
+ 0000000C			Long2Str PROC L:DWORD
+ 0000000F  53			  push ebx
+ 00000010  56			  push esi
+ 00000011  57			  push edi
+ 00000012  8B 45 08		  mov eax, L
+ 00000015  BF 0000000B R	  mov edi, OFFSET buf+11
+ 0000001A  C6 07 00		  mov byte ptr [edi], 0
+ 0000001D  BE 00000000		  mov esi, 0
+ 00000022  83 F8 00		  cmp eax, 0
+ 00000025  7D 07		  jge conv
+ 00000027  F7 D8		  neg eax
+ 00000029  BE 00000001		  mov esi, 1
+ 0000002E			conv:
+ 0000002E  BB 0000000A		  mov ebx, 10
+ 00000033			digit:
+ 00000033  BA 00000000		  mov edx, 0
+ 00000038  F7 F3		  div ebx
+ 0000003A  80 C2 30		  add dl, '0'
+ 0000003D  4F			  dec edi
+ 0000003E  88 17		  mov [edi], dl
+ 00000040  83 F8 00		  cmp eax, 0
+ 00000043  75 EE		  jne digit
+ 00000045  83 FE 00		  cmp esi, 0
+ 00000048  74 04		  je done
+ 0000004A  4F			  dec edi
+ 0000004B  C6 07 2D		  mov byte ptr [edi], '-'
+ 0000004E			done:
+ 0000004E  8B C7		  mov eax, edi
+ 00000050  5F			  pop edi
+ 00000051  5E			  pop esi
+ 00000052  5B			  pop ebx
+				  ret
+ 00000057			Long2Str ENDP
+				END DllMain
+Microsoft (R) Macro Assembler Version 14.43.34808.0	    12/08/26 15:24:51
+long2str.asm						     Symbols 2 - 1
+
+
+
+
+Segments and Groups:
+
+                N a m e                 Size     Length   Align   Combine Class
+
+FLAT . . . . . . . . . . . . . .	GROUP
+_DATA  . . . . . . . . . . . . .	32 Bit	 0000000C Para	  Public  'DATA'	
+_TEXT  . . . . . . . . . . . . .	32 Bit	 00000057 Para	  Public  'CODE'	
+
+
+Procedures, parameters, and locals:
+
+                N a m e                 Type     Value    Attr
+
+DllMain  . . . . . . . . . . . .	P Near	 00000000 _TEXT	Length= 0000000C Public STDCALL
+  hInst  . . . . . . . . . . . .	DWord	 bp + 00000008
+  reason . . . . . . . . . . . .	DWord	 bp + 0000000C
+  reserved . . . . . . . . . . .	DWord	 bp + 00000010
+Long2Str . . . . . . . . . . . .	P Near	 0000000C _TEXT	Length= 0000004B Public STDCALL
+  L  . . . . . . . . . . . . . .	DWord	 bp + 00000008
+  conv . . . . . . . . . . . . .	L Near	 0000002E _TEXT	
+  digit  . . . . . . . . . . . .	L Near	 00000033 _TEXT	
+  done . . . . . . . . . . . . .	L Near	 0000004E _TEXT	
+
+
+Symbols:
+
+                N a m e                 Type     Value    Attr
+
+@CodeSize  . . . . . . . . . . .	Number	 00000000h   
+@DataSize  . . . . . . . . . . .	Number	 00000000h   
+@Interface . . . . . . . . . . .	Number	 00000003h   
+@Model . . . . . . . . . . . . .	Number	 00000007h   
+@code  . . . . . . . . . . . . .	Text   	 _TEXT
+@data  . . . . . . . . . . . . .	Text   	 FLAT
+@fardata?  . . . . . . . . . . .	Text   	 FLAT
+@fardata . . . . . . . . . . . .	Text   	 FLAT
+@stack . . . . . . . . . . . . .	Text   	 FLAT
+buf  . . . . . . . . . . . . . .	Byte	 00000000 _DATA	
+
+	   0 Warnings
+	   0 Errors

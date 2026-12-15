@@ -1,0 +1,3 @@
+LIBRARY long2str
+EXPORTS
+  Long2Str

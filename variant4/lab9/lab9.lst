@@ -1,0 +1,132 @@
+Microsoft (R) Macro Assembler Version 14.43.34808.0	    12/08/26 15:24:51
+lab9.asm						     Page 1 - 1
+
+
+				.586
+				.model flat, stdcall
+				.stack 4096
+
+				ExitProcess PROTO, dwExitCode:DWORD
+				LoadLibraryA PROTO, lpLibFileName:DWORD
+				GetProcAddress PROTO, hModule:DWORD, lpProcName:DWORD
+				FreeLibrary PROTO, hLibModule:DWORD
+				GetStdHandle PROTO, nStdHandle:DWORD
+				WriteConsoleA PROTO, hConsole:DWORD, lpBuffer:DWORD, nChars:DWORD, lpWritten:DWORD, lpReserved:DWORD
+				Long2Str PROTO, L:DWORD
+
+				includelib long2str.lib
+
+ 00000000			.data
+ 00000000 FFFFCFC7		num1     DD -12345
+ 00000004 000007EA		num2     DD 2026
+ 00000008 6C 6F 6E 67 32	dllName  DB 'long2str.dll', 0
+	   73 74 72 2E 64
+	   6C 6C 00
+ 00000015 4C 6F 6E 67 32	funcName DB 'Long2Str', 0
+	   53 74 72 00
+ 0000001E 0D 0A			crlf     DB 13, 10
+ 00000020 00000000		hLib     DD 0
+ 00000024 00000000		pFunc    DD 0
+ 00000028 00000000		hOut     DD 0
+ 0000002C 00000000		cnt      DD 0
+
+ 00000000			.code
+ 00000000			print PROC pStr:DWORD
+ 00000003  8B 75 08		  mov esi, pStr
+ 00000006  B9 00000000		  mov ecx, 0
+ 0000000B			len_loop:
+ 0000000B  80 3C 0E 00		  cmp byte ptr [esi+ecx], 0
+ 0000000F  74 03		  je len_done
+ 00000011  41			  inc ecx
+ 00000012  EB F7		  jmp len_loop
+ 00000014			len_done:
+				  INVOKE WriteConsoleA, hOut, esi, ecx, OFFSET cnt, 0
+				  INVOKE WriteConsoleA, hOut, OFFSET crlf, 2, OFFSET cnt, 0
+				  ret
+ 00000045			print ENDP
+
+ 00000045			main:
+				  INVOKE GetStdHandle, -11
+ 0000004C  A3 00000028 R	  mov hOut, eax
+
+				  INVOKE Long2Str, num1
+				  INVOKE print, eax
+
+				  INVOKE LoadLibraryA, OFFSET dllName
+ 0000006C  A3 00000020 R	  mov hLib, eax
+ 00000071  83 F8 00		  cmp eax, 0
+ 00000074  74 37		  je finish
+				  INVOKE GetProcAddress, hLib, OFFSET funcName
+ 00000086  A3 00000024 R	  mov pFunc, eax
+ 0000008B  83 F8 00		  cmp eax, 0
+ 0000008E  74 12		  je free_lib
+ 00000090  FF 35 00000004 R	  push num2
+ 00000096  FF 15 00000024 R	  call pFunc
+				  INVOKE print, eax
+ 000000A2			free_lib:
+				  INVOKE FreeLibrary, hLib
+
+ 000000AD			finish:
+				  INVOKE ExitProcess, 0
+				END main
+Microsoft (R) Macro Assembler Version 14.43.34808.0	    12/08/26 15:24:51
+lab9.asm						     Symbols 2 - 1
+
+
+
+
+Segments and Groups:
+
+                N a m e                 Size     Length   Align   Combine Class
+
+FLAT . . . . . . . . . . . . . .	GROUP
+STACK  . . . . . . . . . . . . .	32 Bit	 00001000 Para	  Stack	  'STACK'	 
+_DATA  . . . . . . . . . . . . .	32 Bit	 00000030 Para	  Public  'DATA'	
+_TEXT  . . . . . . . . . . . . .	32 Bit	 000000B4 Para	  Public  'CODE'	
+
+
+Procedures, parameters, and locals:
+
+                N a m e                 Type     Value    Attr
+
+ExitProcess  . . . . . . . . . .	P Near	 00000000 FLAT	Length= 00000000 External STDCALL
+FreeLibrary  . . . . . . . . . .	P Near	 00000000 FLAT	Length= 00000000 External STDCALL
+GetProcAddress . . . . . . . . .	P Near	 00000000 FLAT	Length= 00000000 External STDCALL
+GetStdHandle . . . . . . . . . .	P Near	 00000000 FLAT	Length= 00000000 External STDCALL
+LoadLibraryA . . . . . . . . . .	P Near	 00000000 FLAT	Length= 00000000 External STDCALL
+Long2Str . . . . . . . . . . . .	P Near	 00000000 FLAT	Length= 00000000 External STDCALL
+WriteConsoleA  . . . . . . . . .	P Near	 00000000 FLAT	Length= 00000000 External STDCALL
+print  . . . . . . . . . . . . .	P Near	 00000000 _TEXT	Length= 00000045 Public STDCALL
+  pStr . . . . . . . . . . . . .	DWord	 bp + 00000008
+  len_done . . . . . . . . . . .	L Near	 00000014 _TEXT	
+  len_loop . . . . . . . . . . .	L Near	 0000000B _TEXT	
+
+
+Symbols:
+
+                N a m e                 Type     Value    Attr
+
+@CodeSize  . . . . . . . . . . .	Number	 00000000h   
+@DataSize  . . . . . . . . . . .	Number	 00000000h   
+@Interface . . . . . . . . . . .	Number	 00000003h   
+@Model . . . . . . . . . . . . .	Number	 00000007h   
+@code  . . . . . . . . . . . . .	Text   	 _TEXT
+@data  . . . . . . . . . . . . .	Text   	 FLAT
+@fardata?  . . . . . . . . . . .	Text   	 FLAT
+@fardata . . . . . . . . . . . .	Text   	 FLAT
+@stack . . . . . . . . . . . . .	Text   	 FLAT
+cnt  . . . . . . . . . . . . . .	DWord	 0000002C _DATA	
+crlf . . . . . . . . . . . . . .	Byte	 0000001E _DATA	
+dllName  . . . . . . . . . . . .	Byte	 00000008 _DATA	
+finish . . . . . . . . . . . . .	L Near	 000000AD _TEXT	
+free_lib . . . . . . . . . . . .	L Near	 000000A2 _TEXT	
+funcName . . . . . . . . . . . .	Byte	 00000015 _DATA	
+hLib . . . . . . . . . . . . . .	DWord	 00000020 _DATA	
+hOut . . . . . . . . . . . . . .	DWord	 00000028 _DATA	
+main . . . . . . . . . . . . . .	L Near	 00000045 _TEXT	Public STDCALL
+num1 . . . . . . . . . . . . . .	DWord	 00000000 _DATA	
+num2 . . . . . . . . . . . . . .	DWord	 00000004 _DATA	
+pFunc  . . . . . . . . . . . . .	DWord	 00000024 _DATA	
+
+	   0 Warnings
+	   0 Errors
